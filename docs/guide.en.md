@@ -1,6 +1,6 @@
 # Muse Together user guide
 
-[Back to overview](../README.en.md) · [简体中文](guide.md) · [Download the portable build](https://github.com/LizVogel233/muse-together/releases/latest)
+[Back to overview](../README.md) · [简体中文](guide.md) · [Download the portable build](https://github.com/LizVogel233/muse-together/releases/latest)
 
 ## Music, video and other audio
 

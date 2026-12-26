@@ -1,6 +1,6 @@
 # Muse Together 使用指南
 
-[返回首页](../README.md) · [English](guide.en.md) · [下载便携版](https://github.com/LizVogel233/muse-together/releases/latest)
+[返回首页](../README.zh-CN.md) · [English](guide.en.md) · [下载便携版](https://github.com/LizVogel233/muse-together/releases/latest)
 
 ## 播放音乐、视频和其他声音
 
