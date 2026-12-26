@@ -31,7 +31,7 @@ static class RoomTests
         var reminders=new HashSet<string>();
         var copies=new HashSet<string>();
         string[] locales=["zh-TW","en-GB","ja-JP","ko-KR","es-MX","fr-CA","ru-RU","de-AT"];
-        string[] cadence=["每分钟","every minute","毎分","매분","cada minuto","chaque minute","каждую минуту","jede Minute"];
+        string[] cadence=["每 5 分钟","every 5 minutes","5分ごとに","5분마다","cada 5 minutos","toutes les 5 minutes","каждые 5 минут","alle 5 Minuten"];
         for(int i=0;i<locales.Length;i++)
         {
             Check(Texts.SystemIndex(new System.Globalization.CultureInfo(locales[i]))==i,"locale "+locales[i]);
@@ -123,7 +123,7 @@ static class RoomTests
             var dest=feed.GreetingFile!;
             Texts.Select(0);
             var setup=Companion.Setup(live);
-            Check(setup.Contains(Path.Combine(live,"now.txt")) && setup.Contains("每分钟") &&
+            Check(setup.Contains(Path.Combine(live,"now.txt")) && setup.Contains("每 5 分钟") &&
                 setup.Contains("原地更新") && !setup.Contains(dest) && !setup.Contains(feed.RoomId),"stable task");
             Check(File.ReadAllText(text).Contains(dest) && File.ReadAllText(text).Contains("这次打开后"),"address visible");
             var withMemory=moment with {Memory=Recall(song)};

@@ -69,7 +69,7 @@ public partial class MainWindow
     {
         var state=PresenceAt(desktop!=null,hasReceipts,connectTime,lastReceipt,now);
         bool missing=state is Presence.Missing or Presence.Unconfirmed;
-        bool overdue=awaiting.Values.Any(p=>now-p.Since>=(setupCopied?120000:30000));
+        bool overdue=awaiting.Values.Any(p=>now-p.Since>=(setupCopied?ReceiptTimeout:30000));
         bool upgrade=desktop!=null && !hasReceipts && setupCopied;
         recoveryAction=setupCopied && (missing || upgrade);
         string shortLabel=L(state switch{

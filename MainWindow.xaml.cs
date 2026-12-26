@@ -193,7 +193,7 @@ public partial class MainWindow : Window
     }
     void CopyMoment(object sender,RoutedEventArgs e)=>Copy(Snapshot().Description(),L("已复制文字摘要，可粘贴到 Muse 原聊天。"));
     void Guide(object sender,RoutedEventArgs e)=>MessageBox.Show(this,
-        L("只需发一次，接入聊天并设置每分钟陪听。")+"\n\n"+L("自动陪听期间关闭软件或停止共享即可暂停。再次启动会自动恢复。")+
+        L("只需发一次，接入聊天并设置每 5 分钟检查一次。")+"\n\n"+L("自动陪听期间关闭软件或停止共享即可暂停。再次启动会自动恢复。")+
         "\n\n"+L("同歌回忆 · 分享上次的一句")+"\n"+L("同一歌手和歌名再次出现时，仅附上你之前的一条短留言。"),"Muse Together");
     internal void Disconnect()
     {
@@ -246,7 +246,7 @@ public partial class MainWindow : Window
             Badge.Text=L("●   桌面共享中");
             Badge.SetResourceReference(System.Windows.Controls.TextBlock.ForegroundProperty,"SeaInk");
             Folder.IsEnabled=true;
-            Status.Text=L(setupCopied?"等待下次查看":"只需发一次，接入聊天并设置每分钟陪听。");
+            Status.Text=L(setupCopied?"等待下次查看":"只需发一次，接入聊天并设置每 5 分钟检查一次。");
             RefreshFeed();
             return desktop!=null;
         }

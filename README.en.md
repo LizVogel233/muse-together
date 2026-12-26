@@ -15,9 +15,9 @@ A Windows listening room for you and your existing Meta Muse chat. Two headphone
 
 ## Important notes
 
-**Frequent calls may cause Muse to delay or cancel individual runs.** Setup requests one check per minute. A `Cancelled` entry alone does not identify the cause or tell you whether the whole schedule is disabled.
+**Frequent calls may cause Muse to delay or cancel individual runs.** Setup requests a check every 5 minutes. Existing schedules keep their previous interval until you update them in Muse. A `Cancelled` entry alone does not identify the cause or tell you whether the whole schedule is disabled.
 
-If replies stop, check the original task's run history, `Enabled` switch and folder permissions in Muse. Re-enable the same task if paused. If cancellations recur, try changing its interval to 3–5 minutes and expect slower replies. Avoid duplicate schedules and repeated manual runs. The seven-minute receipt window controls reminders only. Muse Together cannot restart Muse tasks.
+If replies stop, check the original task's run history, `Enabled` switch and folder permissions in Muse. Re-enable the same task if paused. If cancellations recur, try a longer interval. Intervals above seven minutes can trigger reminders even when the task is working. Avoid duplicate schedules and repeated manual runs. The seven-minute receipt window controls reminders only. Muse Together cannot restart Muse tasks.
 
 ## Privacy and audio
 
