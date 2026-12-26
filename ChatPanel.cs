@@ -31,7 +31,7 @@ public partial class MainWindow
         if(line.Length==0){Draft.Focus();return;}
         if(desktop==null)
         {
-            Status.Text=L(setupCopied?"恢复陪听":"只需发一次，接入聊天并设置每 5 分钟检查一次。");
+            Status.Text=L(setupCopied?"恢复陪听":"只需发一次，接入聊天并设置每 2 分钟检查一次。");
             RoomSetup.Focus();
             return;
         }

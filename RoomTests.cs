@@ -31,7 +31,7 @@ static class RoomTests
         var reminders=new HashSet<string>();
         var copies=new HashSet<string>();
         string[] locales=["zh-TW","en-GB","ja-JP","ko-KR","es-MX","fr-CA","ru-RU","de-AT"];
-        string[] cadence=["每 5 分钟","every 5 minutes","5分ごとに","5분마다","cada 5 minutos","toutes les 5 minutes","каждые 5 минут","alle 5 Minuten"];
+        string[] cadence=["每 2 分钟","every 2 minutes","2分ごとに","2분마다","cada 2 minutos","toutes les 2 minutes","каждые 2 минуты","alle 2 Minuten"];
         for(int i=0;i<locales.Length;i++)
         {
             Check(Texts.SystemIndex(new System.Globalization.CultureInfo(locales[i]))==i,"locale "+locales[i]);
@@ -44,6 +44,12 @@ static class RoomTests
                 task.Contains("spectrum.png") && task.Contains("cover.jpg") && task.Contains("UTF-8") &&
                 task.Contains("ack-") && task.Contains("ok") &&
                 !task.Contains("frame.jpg") && !task.Contains("{{now}}") && prompts.Add(task),"setup "+Texts.Code);
+            Check(task.Contains("Goal") && task.Contains("Schedule") && task.Contains("now.txt") &&
+                !task.Contains(@"C:\Users\") && task.Contains("chat-") && task.Contains("1024") &&
+                task.Contains("GIF") && task.Contains("PNG"),"ongoing setup "+Texts.Code);
+            foreach(var key in new[]{"只需发一次，接入聊天并设置每 2 分钟检查一次。",
+                "首次接入会开启声音分析、频谱和主动来信，复制一段每 2 分钟检查一次的任务说明。发送后才会生效。"})
+                Check(Texts.Get(key).Contains(cadence[i]),"setup cadence "+Texts.Code);
             var generated=task.Replace(entry,"");
             if(i!=0)Check(!generated.Contains("一起听")&&!generated.Contains("蓝莓")&&!generated.Contains("蜜糖"),"legacy prompt "+Texts.Code);
             if(i!=0 && i!=2)Check(!generated.Any(c=>c is >= '\u3400' and <= '\u9fff'),"unexpected Chinese "+Texts.Code);
@@ -123,7 +129,7 @@ static class RoomTests
             var dest=feed.GreetingFile!;
             Texts.Select(0);
             var setup=Companion.Setup(live);
-            Check(setup.Contains(Path.Combine(live,"now.txt")) && setup.Contains("每 5 分钟") &&
+            Check(setup.Contains(Path.Combine(live,"now.txt")) && setup.Contains("每 2 分钟") &&
                 setup.Contains("原地更新") && !setup.Contains(dest) && !setup.Contains(feed.RoomId),"stable task");
             Check(File.ReadAllText(text).Contains(dest) && File.ReadAllText(text).Contains("这次打开后"),"address visible");
             var withMemory=moment with {Memory=Recall(song)};

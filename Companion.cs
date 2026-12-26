@@ -27,7 +27,7 @@ public partial class MainWindow
     bool setupCopied;
 
     bool ConfirmAuto(bool first)=>MessageBox.Show(this,
-        (first?L("首次接入会开启声音分析、频谱和主动来信，复制一段每 5 分钟检查一次的任务说明。发送后才会生效。")+"\n\n":"")+
+        (first?L("首次接入会开启声音分析、频谱和主动来信，复制一段每 2 分钟检查一次的任务说明。发送后才会生效。")+"\n\n":"")+
         L("开启自动陪听？今后启动时恢复所选共享项和已开启的听写，直到停止共享或退出。系统混音可能包含通话。本机应用可读写共享文件，Muse 可能将内容发到云端。")+
         (EditProfile.IsChecked==true?"\n"+L("已允许本地文件修改 Muse 在本软件里的昵称和头像。"):"")+
         "\n\n"+liveDirectory,L("启动时自动陪听"),MessageBoxButton.YesNo,MessageBoxImage.Question,MessageBoxResult.No)==MessageBoxResult.Yes;
@@ -116,8 +116,8 @@ public partial class MainWindow
         Link.Content=L(auto?(open?"暂停本次陪听":"恢复陪听"):(open?"停止桌面共享":"开始桌面共享"));
         Link.ToolTip=L(open?"停止更新并关闭本次信箱，未回复的留言会被移除。":
             auto?"恢复本机共享，继续使用原来的陪听任务。":"手动共享播放信息和所选内容，一小时后自动停止。");
-        ChatHelp.Text=L(!setupCopied?"只需发一次，接入聊天并设置每 5 分钟检查一次。":open?"等待下次查看":"点两侧头像换照片，接入聊天后就能留言。");
+        ChatHelp.Text=L(!setupCopied?"只需发一次，接入聊天并设置每 2 分钟检查一次。":open?"等待下次查看":"点两侧头像换照片，接入聊天后就能留言。");
         if(!open)Detail.Text=L(auto?"自动陪听期间关闭软件或停止共享即可暂停。再次启动会自动恢复。":
-            setupCopied?"更新专用文件夹，供桌面 Muse 按需读取。无需域名、密钥或公网连接器。":"只需发一次，接入聊天并设置每 5 分钟检查一次。");
+            setupCopied?"更新专用文件夹，供桌面 Muse 按需读取。无需域名、密钥或公网连接器。":"只需发一次，接入聊天并设置每 2 分钟检查一次。");
     }
 }
