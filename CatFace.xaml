@@ -1,0 +1,27 @@
+<UserControl x:Class="MuseTogether.CatFace" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="208" Height="208">
+<Canvas Width="208" Height="211" Background="Transparent">
+   <Path Fill="{DynamicResource Fur}" Stroke="#493057" StrokeThickness="4" Data="M42 217 Q45 146 93 142 Q163 136 168 217"/>
+   <Path Fill="#FFBFA1" Data="M83 171 L105 194 130 172Z"/>
+   <Canvas Width="208" Height="195">
+    <Canvas.RenderTransform><TransformGroup><RotateTransform x:Name="Tilt" CenterX="104" CenterY="157"/><TranslateTransform x:Name="Lift"/></TransformGroup></Canvas.RenderTransform>
+    <Path Stroke="#47305D" StrokeThickness="19" Data="M24 121 C8 -13 200 -13 184 121"/>
+    <Path Stroke="{DynamicResource Headset}" StrokeThickness="11" Data="M24 121 C8 -13 200 -13 184 121"/>
+    <Path Fill="{DynamicResource Fur}" Stroke="#493057" StrokeThickness="4" StrokeLineJoin="Round" Data="M36 84 Q30 20 45 19 Q53 17 78 51 Q105 44 129 51 Q155 16 165 20 Q178 25 172 85 C208 143 168 177 104 177 C35 177 2 141 36 84Z"/>
+    <Path Fill="#F9AEAC" Data="M45 72 Q42 36 48 35 L66 56Z M143 56 L160 35 Q166 40 162 72Z"/>
+    <Path Fill="{DynamicResource Stripe}" Data="M82 52 Q85 73 92 72 Q98 71 96 50 L103 50 Q105 69 110 69 Q117 69 118 51Z"/>
+    <Path Stroke="#493057" StrokeThickness="4.5" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M59 111 Q68 123 78 111 M130 111 Q139 123 149 111"/>
+    <Ellipse Width="23" Height="12" Fill="#FFB0A7" Canvas.Left="47" Canvas.Top="125"/>
+    <Ellipse Width="23" Height="12" Fill="#FFB0A7" Canvas.Left="138" Canvas.Top="125"/>
+    <Path Stroke="#613D58" StrokeThickness="3.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M94 129 Q99 137 104 128 Q110 137 115 129"/>
+    <Path Fill="#6F4354" Data="M99 122 Q104 119 109 122 Q108 125 104 127 Q100 125 99 122Z"/>
+    <Path Fill="{DynamicResource Rim}" Stroke="#493057" StrokeThickness="4" Data="M26 93 C-4 90 -4 153 30 149 L43 142 38 94Z M182 93 C212 90 212 153 178 149 L165 142 170 94Z"/>
+    <Path Fill="{DynamicResource Headset}" Stroke="#493057" StrokeThickness="4" Data="M20 100 Q23 83 39 88 Q45 89 49 133 Q52 150 39 152 Q23 156 20 100Z M188 100 Q185 83 169 88 Q163 89 159 133 Q156 150 169 152 Q185 156 188 100Z"/>
+    <Path Fill="#FFE9F3" Data="M172 115 C160 107 164 129 173 130 C190 112 178 108 172 115Z"/>
+   </Canvas>
+   <Path Fill="{DynamicResource Fur}" Stroke="#493057" StrokeThickness="4" Data="M49 217 C27 205 52 174 75 187 Q90 192 85 217Z M124 217 Q118 191 136 187 C159 181 180 206 158 217Z"/>
+   <Path Stroke="#DC9E8F" StrokeThickness="3" Data="M59 204 L58 211 M70 204 L70 211 M139 204 L139 211 M150 204 L151 211"/>
+   <Path x:Name="Heart" Canvas.Left="9" Canvas.Top="52" Fill="#FF94B2" Stroke="#FFF1DE" StrokeThickness="2" Opacity="0" IsHitTestVisible="False" Data="M12,21 C-13,5 6,-5 12,5 C18,-5 37,5 12,21Z">
+    <Path.RenderTransform><TranslateTransform x:Name="FloatHeart"/></Path.RenderTransform>
+   </Path>
+  </Canvas>
+</UserControl>

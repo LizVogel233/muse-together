@@ -1,0 +1,396 @@
+<Window x:Class="MuseTogether.MainWindow" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:sys="clr-namespace:System;assembly=mscorlib" xmlns:room="clr-namespace:MuseTogether" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ PreviewKeyDown="WindowKey" Title="Muse Together" Width="1080" Height="806" MinWidth="404" MinHeight="540" WindowStartupLocation="CenterScreen"
+ Background="{DynamicResource Page}" Foreground="{DynamicResource Ink}" FontFamily="Microsoft YaHei UI" FontSize="14" UseLayoutRounding="True">
+ <Window.Resources>
+  <Style TargetType="ToolTip">
+   <Setter Property="Foreground" Value="#FCF9FF"/><Setter Property="Background" Value="#332E4C"/>
+   <Setter Property="MaxWidth" Value="320"/><Setter Property="Padding" Value="13,9"/><Setter Property="FontSize" Value="13"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ToolTip">
+    <Border CornerRadius="10" Padding="{TemplateBinding Padding}" BorderThickness="1" BorderBrush="#766794" Background="{TemplateBinding Background}">
+     <ContentPresenter/>
+    </Border>
+   </ControlTemplate></Setter.Value></Setter>
+   <Style.Resources><DataTemplate DataType="{x:Type sys:String}"><TextBlock Text="{Binding}" TextWrapping="Wrap"/></DataTemplate></Style.Resources>
+  </Style>
+  <Style TargetType="ScrollBar">
+   <Style.Triggers>
+    <Trigger Property="Orientation" Value="Vertical">
+     <Setter Property="Width" Value="10"/>
+     <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ScrollBar">
+      <Grid Background="Transparent" Margin="3,0,1,0">
+       <Track x:Name="PART_Track" Orientation="Vertical" IsDirectionReversed="True">
+        <Track.DecreaseRepeatButton><RepeatButton Opacity="0" Command="ScrollBar.PageUpCommand"/></Track.DecreaseRepeatButton>
+        <Track.Thumb><Thumb MinHeight="18"><Thumb.Template><ControlTemplate TargetType="Thumb"><Border CornerRadius="3" Background="{DynamicResource HandleColor}"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb>
+        <Track.IncreaseRepeatButton><RepeatButton Opacity="0" Command="ScrollBar.PageDownCommand"/></Track.IncreaseRepeatButton>
+       </Track>
+      </Grid>
+     </ControlTemplate></Setter.Value></Setter>
+    </Trigger>
+   </Style.Triggers>
+  </Style>
+  <Style TargetType="TextBlock"><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="VerticalAlignment" Value="Center"/></Style>
+  <Style x:Key="Minor" TargetType="TextBlock" BasedOn="{StaticResource {x:Type TextBlock}}"><Setter Property="Foreground" Value="{DynamicResource Muted}"/><Setter Property="FontSize" Value="12"/></Style>
+  <Style TargetType="Button">
+   <Setter Property="ToolTipService.InitialShowDelay" Value="350"/><Setter Property="ToolTipService.ShowDuration" Value="20000"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+   <Setter Property="Cursor" Value="Hand"/><Setter Property="Padding" Value="14,9"/><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Background" Value="{DynamicResource Control}"/>
+   <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+    <Border Background="{TemplateBinding Background}" CornerRadius="13" Padding="{TemplateBinding Padding}" x:Name="B"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+    <ControlTemplate.Triggers>
+     <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.8"/></Trigger>
+     <Trigger Property="IsPressed" Value="True"><Setter TargetName="B" Property="Opacity" Value="0.6"/></Trigger>
+     <Trigger Property="IsEnabled" Value="False"><Setter TargetName="B" Property="Opacity" Value="0.38"/></Trigger>
+    </ControlTemplate.Triggers>
+   </ControlTemplate></Setter.Value></Setter>
+  </Style>
+<Style TargetType="CheckBox">
+   <Setter Property="ToolTipService.InitialShowDelay" Value="350"/><Setter Property="ToolTipService.ShowDuration" Value="20000"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+ <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Cursor" Value="Hand"/><Setter Property="FontSize" Value="13"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="CheckBox">
+  <DockPanel Background="Transparent" MinHeight="24">
+   <Border x:Name="TrackBar" Width="30" Height="17" CornerRadius="9" Background="{DynamicResource HandleColor}" Margin="0,0,7,0"><Ellipse x:Name="Knob" Width="11" Height="11" Fill="{DynamicResource KnobColor}" HorizontalAlignment="Left" Margin="3,0"/></Border>
+   <TextBlock Text="{TemplateBinding Content}" VerticalAlignment="Center" TextWrapping="Wrap"/>
+  </DockPanel>
+  <ControlTemplate.Triggers>
+   <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="TrackBar" Property="Background" Value="{DynamicResource Hover}"/></Trigger>
+   <Trigger Property="IsChecked" Value="True"><Setter TargetName="TrackBar" Property="Background" Value="{DynamicResource Accent}"/><Setter TargetName="Knob" Property="HorizontalAlignment" Value="Right"/><Setter TargetName="Knob" Property="Fill" Value="{DynamicResource OnAccent}"/></Trigger>
+   <Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".46"/></Trigger>
+  </ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ComboBox">
+   <Setter Property="ToolTipService.InitialShowDelay" Value="350"/><Setter Property="ToolTipService.ShowDuration" Value="20000"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+ <Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Background" Value="{DynamicResource Control}"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBox">
+  <Grid>
+   <ToggleButton Focusable="False" Cursor="Hand" IsChecked="{Binding IsDropDownOpen, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}">
+    <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+     <Border x:Name="Bg" Background="{DynamicResource Control}" CornerRadius="10"><Path Stroke="{DynamicResource AccentInk}" StrokeThickness="1.6" Data="M0,0 L5,5 10,0" VerticalAlignment="Center" HorizontalAlignment="Right" Margin="0,0,13,0"/></Border>
+     <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Bg" Property="Background" Value="{DynamicResource Hover}"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></ToggleButton.Template>
+   </ToggleButton>
+   <ContentPresenter Content="{TemplateBinding SelectionBoxItem}" Margin="10,0,29,0" VerticalAlignment="Center" IsHitTestVisible="False" ClipToBounds="True"/>
+   <Popup x:Name="PART_Popup" IsOpen="{TemplateBinding IsDropDownOpen}" Placement="Bottom" AllowsTransparency="True">
+    <Border MinWidth="{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}" Background="{DynamicResource Control}" CornerRadius="10" Padding="5" BorderThickness="1" BorderBrush="{DynamicResource Rule}"><ScrollViewer MaxHeight="260"><ItemsPresenter/></ScrollViewer></Border>
+   </Popup>
+  </Grid>
+  <ControlTemplate.Triggers><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".5"/></Trigger></ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter>
+</Style>
+<Style TargetType="ComboBoxItem"><Setter Property="Foreground" Value="{DynamicResource Ink}"/><Setter Property="Template"><Setter.Value><ControlTemplate TargetType="ComboBoxItem">
+ <Border Background="Transparent" Padding="8,6" CornerRadius="5" x:Name="ItemBg"><ContentPresenter/></Border>
+ <ControlTemplate.Triggers><Trigger Property="IsHighlighted" Value="True"><Setter TargetName="ItemBg" Property="Background" Value="{DynamicResource Hover}"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="Expander">
+   <Setter Property="ToolTipService.InitialShowDelay" Value="350"/><Setter Property="ToolTipService.ShowDuration" Value="20000"/><Setter Property="ToolTipService.ShowOnDisabled" Value="True"/>
+ <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Expander">
+  <StackPanel>
+   <ToggleButton IsChecked="{Binding IsExpanded, RelativeSource={RelativeSource TemplatedParent}, Mode=TwoWay}" Content="{TemplateBinding Header}" ToolTip="{TemplateBinding ToolTip}" Cursor="Hand" Foreground="{DynamicResource Ink}" FontSize="15" FontWeight="SemiBold">
+    <ToggleButton.Template><ControlTemplate TargetType="ToggleButton">
+     <Border Background="Transparent" Padding="0,9"><DockPanel>
+      <Path x:Name="Chevron" DockPanel.Dock="Right" Stroke="{DynamicResource Accent}" StrokeThickness="1.6" Data="M0,0 L5,5 10,0" VerticalAlignment="Center" RenderTransformOrigin=".5,.5" Margin="0,0,4,0"/>
+      <ContentPresenter/>
+     </DockPanel></Border>
+     <ControlTemplate.Triggers><Trigger Property="IsChecked" Value="True"><Setter TargetName="Chevron" Property="RenderTransform"><Setter.Value><RotateTransform Angle="180"/></Setter.Value></Setter></Trigger>
+     <Trigger Property="IsMouseOver" Value="True"><Setter Property="Foreground" Value="{DynamicResource AccentInk}"/></Trigger></ControlTemplate.Triggers>
+    </ControlTemplate></ToggleButton.Template>
+   </ToggleButton>
+   <ContentPresenter x:Name="Body" Visibility="Collapsed" Margin="0,5,0,8"/>
+  </StackPanel>
+  <ControlTemplate.Triggers><Trigger Property="IsExpanded" Value="True"><Setter TargetName="Body" Property="Visibility" Value="Visible"/></Trigger></ControlTemplate.Triggers>
+ </ControlTemplate></Setter.Value></Setter>
+</Style>
+  <Style x:Key="Card" TargetType="Border"><Setter Property="Background" Value="{DynamicResource Card}"/><Setter Property="CornerRadius" Value="18"/><Setter Property="Padding" Value="20"/></Style>
+ </Window.Resources>
+  <Grid x:Name="Layout" Margin="20,14" SizeChanged="LayoutChanged">
+   <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+   <DockPanel Margin="0,0,0,16">
+    <Button x:Name="SwitchPane" DockPanel.Dock="Right" Margin="7,0,0,0" Width="36" Height="35" Padding="0" Click="SwitchClick">
+     <Grid Width="18" Height="16">
+      <Rectangle Width="17" Height="15" Stroke="{DynamicResource AccentInk}" StrokeThickness="1.5" RadiusX="3" RadiusY="3"/>
+      <Path Stroke="{DynamicResource AccentInk}" StrokeThickness="1.4" Data="M11,1 V15"/>
+      <Path x:Name="PanelArrow" Stroke="{DynamicResource AccentInk}" StrokeThickness="1.5" StrokeLineJoin="Round" Data="M4,5 L7,8 4,11"/>
+     </Grid>
+    </Button>
+    <Button x:Name="FullButton" DockPanel.Dock="Right" Margin="8,0,0,0" Width="36" Height="35" Padding="0" Click="FullClick">
+     <Path x:Name="FullIcon" Width="17" Height="17" Stretch="Uniform" Stroke="{DynamicResource AccentInk}" StrokeThickness="1.6" StrokeLineJoin="Round" Data="M1,6 V1 H6 M11,1 H16 V6 M16,11 V16 H11 M6,16 H1 V11"/>
+    </Button>
+    <Border x:Name="BadgeBox" DockPanel.Dock="Right" CornerRadius="14" Padding="13,6" Background="{DynamicResource Sea}"><TextBlock x:Name="Badge" Text="{DynamicResource loc1}" FontSize="12" Foreground="{DynamicResource SeaInk}"/></Border>
+    <StackPanel Orientation="Horizontal">
+     <Path Stroke="{DynamicResource Accent}" StrokeThickness="4" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M2,14 V22 M10,6 V30 M18,1 V35 M26,9 V27 M34,14 V22" Margin="0,0,14,0"/>
+     <TextBlock x:Name="Brand" Text="Muse Together" FontSize="25" FontFamily="Segoe UI Semibold"/>
+     <TextBlock x:Name="Tagline" Text="{DynamicResource loc5}" Margin="16,4,0,0" Style="{StaticResource Minor}"/>
+    </StackPanel>
+   </DockPanel>
+   <Grid Grid.Row="1">
+    <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition x:Name="Gap" Width="16"/><ColumnDefinition x:Name="Rail" Width="326"/></Grid.ColumnDefinitions>
+    <Grid x:Name="RoomPane" SizeChanged="RoomChanged">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/><ColumnDefinition x:Name="ChatColumn" Width="0"/></Grid.ColumnDefinitions>
+      <Grid.RowDefinitions><RowDefinition x:Name="PlayerRow" Height="*"/><RowDefinition Height="Auto"/><RowDefinition x:Name="ChatRow" Height="200"/></Grid.RowDefinitions>
+     <Border x:Name="PlayerCard" Style="{StaticResource Card}" Padding="0">
+      <Grid>
+       <Grid.RowDefinitions><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+       <Border x:Name="ArtFrame" CornerRadius="18,18,0,0" Background="#201D38">
+        <Grid x:Name="ArtPanel" ClipToBounds="True" SizeChanged="ClipArt">
+ <Viewbox Stretch="Fill">
+  <Canvas Width="700" Height="256">
+   <Canvas.Background><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="{DynamicResource Gradient0}"/><GradientStop Color="{DynamicResource Gradient1}" Offset=".43"/><GradientStop Color="{DynamicResource Gradient2}" Offset=".67"/><GradientStop Color="{DynamicResource Gradient3}" Offset=".83"/><GradientStop Color="{DynamicResource Gradient4}" Offset="1"/></LinearGradientBrush></Canvas.Background>
+   <Canvas x:Name="Stars"/>
+   <Path Fill="#62FFD1DB" Data="M0 123 Q17 113 37 117 Q58 91 79 112 Q95 111 105 122 L162 127 L0 130 Z M498 126 Q520 120 546 121 Q571 111 584 112 Q614 81 648 111 Q671 101 700 109 V127 Z"/>
+   <Path Fill="{DynamicResource Mountain}" Data="M0 149 L68 133 150 158 234 142 291 179 377 157 448 172 541 149 553 152 611 132 700 155 V201 H0Z"/>
+   <Path Fill="{DynamicResource Ridge}" Data="M0 141 Q98 151 172 192 L272 187 355 201 496 177 537 188 658 144 700 154 V256 H0Z"/>
+   <Path Fill="{DynamicResource Hill}" Data="M0 170 Q310 250 465 204 Q590 177 700 193 V256 H0Z"/>
+   <Canvas x:Name="Pines"/>
+   <Path Fill="{DynamicResource Forest}" Data="M0 202 Q123 228 210 213 Q380 197 531 226 Q666 232 700 198 V256 H0Z"/>
+  </Canvas>
+ </Viewbox>
+<Viewbox Width="94" Height="94" x:Name="Moon" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="0,-12,0,0">
+ <Canvas Width="130" Height="130">
+  <Ellipse Width="130" Height="130"><Ellipse.Fill><RadialGradientBrush><GradientStop Color="#C4FFEBA5"/><GradientStop Color="#00FFC39C" Offset="1"/></RadialGradientBrush></Ellipse.Fill></Ellipse>
+  <Path Fill="#FFF3CE" Canvas.Left="35" Canvas.Top="35" Data="M30 1 A31 31 0 1 0 61 42 A29 29 0 0 1 30 1"/>
+ </Canvas>
+</Viewbox>
+<Grid x:Name="Stage" Margin="8,22,8,8" MaxWidth="1280">
+ <Grid.ColumnDefinitions><ColumnDefinition Width="29*"/><ColumnDefinition Width="42*"/><ColumnDefinition Width="29*"/></Grid.ColumnDefinitions>
+ <Path Stroke="#99FFF5EA" StrokeThickness="2" StrokeDashArray="1,4" StrokeDashCap="Round" Data="M0 0 H100" Stretch="Fill" Height="2" Margin="0,0,0,27" VerticalAlignment="Center" Grid.ColumnSpan="3" Width="{Binding ActualWidth,ElementName=DiscBox}"/>
+ <Grid Grid.Column="1" x:Name="DiscBox" Margin="0,1,0,5">
+  <Viewbox Stretch="Uniform">
+   <Grid Width="250" Height="250">
+    <Ellipse Fill="#30FFE2FF" Stroke="#82FFE2FF" StrokeThickness="1.2"/>
+    <Ellipse Margin="5" Stroke="#85FFF2D9" StrokeThickness="1"/>
+    <Grid Width="230" Height="230" RenderTransformOrigin=".5,.5">
+     <Grid.RenderTransform><RotateTransform x:Name="Rotation"/></Grid.RenderTransform>
+     <Canvas Width="230" Height="230" x:Name="Record"/>
+     <Ellipse Width="188" Height="188" Fill="#261E37" Stroke="#9FF6D3AC" StrokeThickness="1.5"/>
+     <Grid Width="182" Height="182" Background="#F8CEAC">
+      <Grid.Clip><EllipseGeometry Center="91,91" RadiusX="91" RadiusY="91"/></Grid.Clip>
+      <Path Fill="#9F5976" Stretch="Uniform" Width="82" Height="74" Margin="0,6,0,0" Data="M115 135 C55 97 106 81 115 103 C125 81 175 97 115 135Z"/>
+      <Image x:Name="Cover" Stretch="UniformToFill" Visibility="Collapsed" RenderOptions.BitmapScalingMode="HighQuality"/>
+     </Grid>
+    </Grid>
+    <Path Stroke="#3B2847" StrokeThickness="9" StrokeLineJoin="Round" Data="M218,34 L235,98 227,144"/>
+    <Path Stroke="#F6DEBB" StrokeThickness="5" StrokeLineJoin="Round" Data="M218,34 L235,98 227,144"/>
+    <Path Stroke="#503759" StrokeThickness="14" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M229,134 L225,152"/>
+    <Path Stroke="#EDC099" StrokeThickness="9" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M229,134 L225,152"/>
+    <Ellipse Width="29" Height="29" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="204,19,0,0" Fill="#F4DDB4" Stroke="#543C61" StrokeThickness="3"/>
+    <Ellipse Width="11" Height="11" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="213,28,0,0" Fill="#A77773"/>
+   </Grid>
+  </Viewbox>
+ </Grid>
+ <Grid Grid.ColumnSpan="3" VerticalAlignment="Center">
+  <Grid.ColumnDefinitions><ColumnDefinition Width="29*"/><ColumnDefinition Width="42*"/><ColumnDefinition Width="29*"/></Grid.ColumnDefinitions>
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+ <StackPanel Grid.Column="0" Margin="6,0">
+  <Button x:Name="Kitten" Click="AvatarClick" Tag="me" ToolTip="{DynamicResource loc137}" Width="86" Height="86" HorizontalAlignment="Center" AutomationProperties.Name="{DynamicResource loc138}">
+   <Button.Template><ControlTemplate TargetType="Button"><ContentPresenter/></ControlTemplate></Button.Template>
+   <Viewbox><Grid Width="230" Height="230">
+    <Ellipse Fill="#F4EAFF" Stroke="#66FFFFFF" StrokeThickness="7"/>
+    <Grid Width="208" Height="208"><Grid.Clip><EllipseGeometry Center="104,104" RadiusX="104" RadiusY="104"/></Grid.Clip>
+     <Grid x:Name="MyDefault" Background="#F5C6A7">
+<room:CatFace x:Name="PlayerCat"/>
+     </Grid>
+     <Image x:Name="MyPhoto" Stretch="UniformToFill"/>
+    </Grid>
+   </Grid></Viewbox>
+  </Button>
+  <Button x:Name="MyCaption" ToolTip="{DynamicResource loc137}" Click="AvatarClick" Tag="me" HorizontalAlignment="Center" Background="#B92A2146" Padding="10,4" Margin="0,7,0,0"><TextBlock FontSize="12" Text="{DynamicResource loc136}" Foreground="White"/></Button>
+ </StackPanel>
+ <StackPanel Grid.Column="2" Margin="6,0">
+  <Button x:Name="MuseAvatar" Click="AvatarClick" Tag="muse" ToolTip="{DynamicResource loc139}" Width="86" Height="86" HorizontalAlignment="Center" AutomationProperties.Name="{DynamicResource loc140}">
+   <Button.Template><ControlTemplate TargetType="Button"><ContentPresenter/></ControlTemplate></Button.Template>
+   <Viewbox><Grid Width="230" Height="230">
+    <Ellipse Fill="#F5E6FF" Stroke="#66FFFFFF" StrokeThickness="7"/>
+    <Grid Width="208" Height="208"><Grid.Clip><EllipseGeometry Center="104,104" RadiusX="104" RadiusY="104"/></Grid.Clip>
+     <Grid x:Name="MuseDefault" Background="#BAAEF8"><room:CatFace x:Name="FriendCat"/></Grid>
+     <Image x:Name="MusePhoto" Stretch="UniformToFill"/>
+    </Grid>
+   </Grid></Viewbox>
+  </Button>
+  <Button x:Name="MuseCaption" ToolTip="{DynamicResource loc139}" Click="AvatarClick" Tag="muse" HorizontalAlignment="Center" Background="#B92A2146" Padding="10,4" Margin="0,7,0,0">
+   <DockPanel><Ellipse x:Name="MuseLight" Width="8" Height="8" Fill="{Binding Fill,ElementName=ChatLight}" ToolTip="{Binding ToolTip,ElementName=ChatLight}" Margin="0,0,6,0"/>
+    <TextBlock x:Name="FriendName" FontSize="12" Text="Muse  ✎" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" Foreground="White"/>
+   </DockPanel>
+  </Button>
+ </StackPanel>
+  <Border Grid.Row="1" x:Name="MyBubble" Visibility="Collapsed" Background="{DynamicResource MyQuote}" HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="5,17,17,17">
+   <TextBlock x:Name="MyLast" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" Foreground="#301C40"/>
+  </Border>
+  <Border Grid.Row="1" Grid.Column="2" x:Name="MuseBubble" Visibility="Collapsed" Background="{DynamicResource MuseQuote}" HorizontalAlignment="Center" VerticalAlignment="Top" CornerRadius="17,5,17,17">
+   <TextBlock x:Name="MuseLast" TextTrimming="CharacterEllipsis" TextWrapping="Wrap" LineStackingStrategy="BlockLineHeight" Foreground="#10363B"/>
+  </Border>
+ </Grid>
+</Grid>
+ <Border VerticalAlignment="Top" HorizontalAlignment="Left" Margin="10" Padding="9,4" Background="#CF28213E" CornerRadius="12"><TextBlock x:Name="Source" Foreground="White" Text="{DynamicResource loc7}" FontSize="12" MaxWidth="125" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/></Border>
+ <Border x:Name="ChartLayer" Background="#1F2039" Visibility="Collapsed"><Grid>
+  <TextBlock x:Name="Waiting" Foreground="White" Text="{DynamicResource loc8}" HorizontalAlignment="Center"/>
+  <Image x:Name="SpectrumPreview" Stretch="Uniform"/>
+ </Grid></Border>
+</Grid>
+       </Border>
+       <StackPanel Grid.Row="1" x:Name="ControlsPanel" Margin="18,12,18,14">
+        <DockPanel>
+         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Top">
+          <Button x:Name="LyricsButton" AutomationProperties.Name="{DynamicResource loc40}" Click="LyricsClick" Padding="11,8" Margin="0,4,7,0" Background="{DynamicResource Sea}" Foreground="{DynamicResource SeaInk}" FontSize="13" ToolTip="{DynamicResource loc213}">
+           <StackPanel Orientation="Horizontal"><Path Width="13" Height="14" Stretch="Uniform" Fill="{DynamicResource SeaInk}" Data="M5,3 L16,0 16,13 A3,2.5 0 1 1 14,10.7 L14,4 7,6 7,15 A3,2.5 0 1 1 5,12.7 Z"/><TextBlock x:Name="LyricLabel" Margin="6,0,0,0" Text="{DynamicResource loc40}"/></StackPanel>
+          </Button>
+         <Button FontSize="13" Content="{DynamicResource loc9}" x:Name="ChartButton" VerticalAlignment="Top" Margin="0,4,0,0" Padding="14,8" Foreground="{DynamicResource AccentInk}" Click="ChartClick" ToolTip="{DynamicResource loc142}"/>
+         </StackPanel>
+         <StackPanel Margin="0,0,8,0">
+          <TextBlock x:Name="Song" Text="{DynamicResource loc11}" FontSize="21" FontWeight="SemiBold" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+        <TextBlock x:Name="Artist" Style="{StaticResource Minor}" Margin="0,4,0,14" Text="{DynamicResource loc12}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis"/>
+
+         </StackPanel>
+        </DockPanel>
+        <Border x:Name="LyricsBand" ToolTip="{DynamicResource loc44}" CornerRadius="11" Margin="0,0,0,11" Padding="12,7" Visibility="Collapsed">
+         <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="{DynamicResource Gradient5}"/><GradientStop Color="{DynamicResource Gradient6}" Offset="1"/></LinearGradientBrush></Border.Background>
+         <DockPanel>
+          <Path VerticalAlignment="Center" DockPanel.Dock="Left" Margin="1,0,12,0" Stroke="{DynamicResource SeaInk}" StrokeThickness="2.6" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M1,7 V12 M6,3 V16 M11,0 V19 M16,6 V13"/>
+          <StackPanel>
+           <DockPanel x:Name="LyricsHeader">
+            <TextBlock x:Name="LyricTime" DockPanel.Dock="Right" FontSize="11" Foreground="{DynamicResource Muted}" Margin="8,0,0,0"/>
+            <TextBlock x:Name="SongLanguage" DockPanel.Dock="Left" FontSize="11" Foreground="{DynamicResource SeaInk}" FontWeight="SemiBold" Visibility="Collapsed" Margin="0,0,9,0" TextWrapping="NoWrap"/>
+            <TextBlock Text="{DynamicResource loc44}" FontSize="11" Foreground="{DynamicResource SeaInk}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+           </DockPanel>
+           <TextBlock x:Name="VoiceLine" Text="{DynamicResource loc56}" FontSize="16" Foreground="{DynamicResource Ink}" LineHeight="22" LineStackingStrategy="BlockLineHeight" MaxHeight="44" TextTrimming="CharacterEllipsis" Margin="0,3,0,0"/>
+          </StackPanel>
+         </DockPanel>
+        </Border>
+        <Grid x:Name="SeekBar" Height="21" Margin="0,-8" Background="Transparent"
+              MouseLeftButtonDown="SeekStart" MouseLeftButtonUp="SeekEnd" MouseMove="SeekMove"
+              MouseLeave="SeekLeave" LostMouseCapture="SeekLost" SizeChanged="PlaceSeekThumb">
+         <ProgressBar x:Name="Progress" Height="5" BorderThickness="0" Foreground="{DynamicResource Accent}" Background="{DynamicResource Rule}" Maximum="1" IsHitTestVisible="False"/>
+         <Ellipse x:Name="SeekThumb" HorizontalAlignment="Left" Width="13" Height="13" StrokeThickness="1.5" Stroke="{DynamicResource Page}" Fill="{DynamicResource Accent}" Visibility="Hidden" IsHitTestVisible="False"/>
+         <Border x:Name="SeekTip" HorizontalAlignment="Left" VerticalAlignment="Top" Background="{DynamicResource Accent}" CornerRadius="7" Padding="7,2" Visibility="Hidden" IsHitTestVisible="False">
+          <Border.RenderTransform><TranslateTransform Y="-21"/></Border.RenderTransform>
+          <TextBlock x:Name="SeekTime" FontSize="12" Foreground="{DynamicResource OnAccent}" TextWrapping="NoWrap"/>
+         </Border>
+        </Grid>
+        <DockPanel Margin="0,12,0,0">
+         <TextBlock x:Name="Clock" TextWrapping="NoWrap" MinWidth="89" TextAlignment="Right" DockPanel.Dock="Right" Style="{StaticResource Minor}" Text="--:--   /   --:--"/>
+         <Button x:Name="CopySummary" DockPanel.Dock="Right" AutomationProperties.Name="{DynamicResource loc53}" FontSize="12" Padding="10,6" Margin="0,0,12,0" Click="CopyMoment" Foreground="{DynamicResource AccentInk}" ToolTip="{DynamicResource loc214}">
+          <StackPanel Orientation="Horizontal"><Path Stroke="{DynamicResource AccentInk}" StrokeThickness="1.3" StrokeLineJoin="Round" Data="M4,1 H12 V11 H4Z M1,4 V14 H9" VerticalAlignment="Center"/><TextBlock x:Name="CopyLabel" Margin="7,0,0,0" Text="{DynamicResource loc53}"/></StackPanel>
+         </Button>
+         <StackPanel Orientation="Horizontal" x:Name="Transport" IsEnabled="False" ToolTipService.ShowOnDisabled="True" ToolTip="{Binding Text,ElementName=Artist}">
+          <Button Content="&#xE892;" FontFamily="Segoe MDL2 Assets" Click="ControlClick" Tag="prev" ToolTip="{DynamicResource loc13}"/>
+          <Button Content="&#xE768;" x:Name="Play" FontFamily="Segoe MDL2 Assets" Click="ControlClick" Tag="pause" Margin="7,0" Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" ToolTip="{DynamicResource loc14}"/>
+          <Button Content="&#xE893;" FontFamily="Segoe MDL2 Assets" Click="ControlClick" Tag="next" ToolTip="{DynamicResource loc15}"/>
+         </StackPanel>
+        </DockPanel>
+       </StackPanel>
+      </Grid>
+     </Border>
+     <Thumb x:Name="ChatDivider" Grid.Row="1" DragDelta="ResizeChat" DragCompleted="FinishResize" MouseDoubleClick="ResetChatSize" ToolTipService.InitialShowDelay="400">
+      <Thumb.Template><ControlTemplate TargetType="Thumb">
+       <Grid Background="Transparent"><Border x:Name="Handle" Background="{DynamicResource HandleColor}" Width="40" Height="4" CornerRadius="2" VerticalAlignment="Center" HorizontalAlignment="Center"/></Grid>
+       <ControlTemplate.Triggers>
+        <Trigger Property="Tag" Value="Vertical"><Setter TargetName="Handle" Property="Width" Value="4"/><Setter TargetName="Handle" Property="Height" Value="40"/></Trigger>
+        <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="Handle" Property="Background" Value="{DynamicResource Accent}"/></Trigger>
+        <Trigger Property="IsDragging" Value="True"><Setter TargetName="Handle" Property="Background" Value="{DynamicResource Accent}"/></Trigger>
+       </ControlTemplate.Triggers>
+      </ControlTemplate></Thumb.Template>
+     </Thumb>
+<Border Grid.Row="2" x:Name="ChatCard" Style="{StaticResource Card}" Padding="18,14" ClipToBounds="True" SizeChanged="ChatSpaceChanged">
+ <Grid MaxWidth="1050">
+  <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+  <DockPanel>
+   <Button x:Name="ChatFocus" DockPanel.Dock="Right" Width="30" Height="28" Margin="6,0,0,0" Padding="0" Click="FocusChat">
+    <Path x:Name="FocusIcon" Width="14" Height="14" Stretch="Uniform" Stroke="{DynamicResource AccentInk}" StrokeThickness="1.6" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+   </Button>
+   <Button DockPanel.Dock="Right" x:Name="Nudge" ToolTip="{DynamicResource loc163}" Click="NudgeClick" Content="{DynamicResource loc16}" FontSize="12" Padding="9,6" Visibility="Collapsed" Margin="6,0,0,0"/>
+   <Button DockPanel.Dock="Right" x:Name="RoomSetup" Click="RoomClick" Content="{DynamicResource loc17}" FontSize="12" Padding="10,6" Background="{DynamicResource Control}" Foreground="{DynamicResource AccentInk}"/>
+   <TextBlock DockPanel.Dock="Left" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" Text="{DynamicResource loc19}" FontWeight="SemiBold" FontSize="16" Margin="0,0,10,0"/>
+   <Ellipse x:Name="ChatLight" DockPanel.Dock="Left" Width="9" Height="9" Stroke="#40423651" StrokeThickness="1" Margin="0,0,6,0"/>
+   <TextBlock x:Name="ChatState" Style="{StaticResource Minor}" Text="{DynamicResource loc20}" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap" ToolTip="{Binding ToolTip,ElementName=ChatLight}"/>
+  </DockPanel>
+  <DockPanel Grid.Row="1" Margin="0,6">
+   <Border x:Name="ReceiptNotice" DockPanel.Dock="Top" Visibility="Collapsed" Background="{DynamicResource Sea}" CornerRadius="10" Padding="10,6" Margin="0,1,0,5">
+    <DockPanel>
+     <Button x:Name="ReceiptLater" DockPanel.Dock="Right" Click="LaterClick" FontSize="12" Margin="8,0,0,0" Padding="8,4"/>
+     <TextBlock x:Name="ReceiptHelp" FontSize="12" Foreground="{DynamicResource SeaInk}" TextWrapping="Wrap" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" MaxHeight="52" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}"/>
+    </DockPanel>
+   </Border>
+   <Grid>
+   <ScrollViewer VerticalScrollBarVisibility="Auto" x:Name="ThreadView" SizeChanged="ResizeBubbles" ScrollChanged="ChatScrolled"><StackPanel x:Name="Messages" Margin="0,0,5,0"/></ScrollViewer>
+   <Button x:Name="Latest" Visibility="Collapsed" HorizontalAlignment="Center" VerticalAlignment="Bottom" Click="LatestClick" Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" Margin="0,6" Padding="14,6" FontSize="12"/>
+   <StackPanel x:Name="Intro" VerticalAlignment="Center">
+    <TextBlock Text="{DynamicResource loc21}" HorizontalAlignment="Center" Foreground="{DynamicResource AccentInk}" FontSize="14"/>
+    <TextBlock x:Name="ChatHelp" TextAlignment="Center" Text="{DynamicResource loc22}" Margin="0,6,0,0" HorizontalAlignment="Center" Style="{StaticResource Minor}"/>
+   </StackPanel>
+   </Grid>
+  </DockPanel>
+  <DockPanel Grid.Row="2">
+   <Button x:Name="PostButton" DockPanel.Dock="Right" Content="{DynamicResource loc23}" Click="PostClick" Margin="8,0,0,0" Background="{DynamicResource Accent}" Foreground="{DynamicResource OnAccent}" FontWeight="SemiBold" Padding="18,7" ToolTip="{DynamicResource loc143}"/>
+   <Border Background="{DynamicResource Field}" BorderBrush="{DynamicResource Rule}" BorderThickness="1" Padding="10,4" CornerRadius="12">
+    <Grid><TextBox x:Name="Draft" BorderThickness="0" Background="Transparent" Foreground="{DynamicResource Ink}" VerticalContentAlignment="Center" CaretBrush="{DynamicResource Ink}" Padding="0,5" TextWrapping="Wrap" MaxLines="3" MaxLength="600" VerticalScrollBarVisibility="Auto" KeyDown="DraftKey" TextChanged="DraftChanged" AutomationProperties.Name="{DynamicResource loc24}"/>
+    <TextBlock x:Name="DraftHint" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" IsHitTestVisible="False" Text="{DynamicResource loc141}" Foreground="{DynamicResource Muted}" FontSize="13"/></Grid>
+   </Border>
+  </DockPanel>
+ </Grid>
+</Border>
+    </Grid>
+<ScrollViewer x:Name="SettingsPane" Grid.Column="2" VerticalScrollBarVisibility="Auto"><StackPanel>
+     <Border Style="{StaticResource Card}" Padding="18,14,18,9">
+      <StackPanel>
+       <DockPanel><ComboBox DockPanel.Dock="Right" x:Name="LanguagePicker" Width="127" Height="32" FontSize="13" SelectionChanged="LanguageChanged" ToolTip="{DynamicResource loc215}"/>
+        <TextBlock Text="{DynamicResource loc26}" FontSize="16" FontWeight="SemiBold"/></DockPanel>
+       <DockPanel Margin="0,11,0,0">
+        <StackPanel DockPanel.Dock="Right" x:Name="Swatches" Orientation="Horizontal"/>
+        <TextBlock x:Name="ThemeName" FontSize="13" FontWeight="SemiBold" Foreground="{DynamicResource Muted}"/>
+       </DockPanel>
+       <ComboBox x:Name="Apps" ToolTip="{DynamicResource loc212}" Height="37" Margin="0,12,0,10" SelectionChanged="AppChanged"/>
+       <CheckBox Content="{DynamicResource loc29}" x:Name="ShareCover" Click="CoverToggle" ToolTip="{DynamicResource loc144}"/>
+       <Border Height="1" Background="{DynamicResource Rule}" Margin="0,13"/>
+       <DockPanel><ProgressBar x:Name="Level" DockPanel.Dock="Right" Width="95" Height="5" BorderThickness="0" Foreground="{DynamicResource Meter}" Maximum="65" Background="{DynamicResource Rule}"/><TextBlock Text="{DynamicResource loc31}" FontSize="17" FontWeight="SemiBold"/></DockPanel>
+       <WrapPanel Margin="0,11,0,7">
+        <CheckBox Content="{DynamicResource loc32}" Margin="0,0,12,0" x:Name="Audio" ToolTip="{DynamicResource loc216}" Click="AudioClick"/>
+        <CheckBox Content="{DynamicResource loc33}" x:Name="ShareSpectrum" Click="SpectrumClick" ToolTip="{DynamicResource loc147}"/>
+       </WrapPanel>
+       <TextBlock x:Name="Observation" Style="{StaticResource Minor}" Margin="0,0,0,4" Text="{DynamicResource loc55}"/>
+       <Border Height="1" Background="{DynamicResource Rule}" Margin="0,9,0,4"/>
+       <Expander Header="{DynamicResource loc54}" x:Name="VoiceOptions" ToolTip="{DynamicResource loc217}">
+        <StackPanel>
+         <ComboBox x:Name="VoiceMode" SelectionChanged="ModeChanged" Height="32" Margin="0,0,0,6">
+          <ComboBoxItem/><ComboBoxItem/><ComboBoxItem/>
+         </ComboBox>
+         <TextBlock x:Name="ModeHint" Style="{StaticResource Minor}" TextWrapping="Wrap" Margin="1,0,0,7"/>
+         <Button x:Name="GetModel" Click="ModelClick" HorizontalAlignment="Stretch" Margin="0,0,0,8" Padding="8,6"/>
+         <ComboBox x:Name="SpeechLanguage" ToolTip="{DynamicResource loc218}" ToolTipService.ShowOnDisabled="True" SelectedIndex="0" Height="32" Margin="0,0,0,6">
+          <ComboBoxItem Tag="auto" Content="{DynamicResource loc36}"/><ComboBoxItem Tag="zh">中文</ComboBoxItem><ComboBoxItem Tag="en">English</ComboBoxItem><ComboBoxItem Tag="ja">日本語</ComboBoxItem><ComboBoxItem Tag="ko">한국어</ComboBoxItem><ComboBoxItem Tag="es">Español</ComboBoxItem><ComboBoxItem Tag="fr">Français</ComboBoxItem><ComboBoxItem Tag="ru">Русский</ComboBoxItem><ComboBoxItem Tag="de">Deutsch</ComboBoxItem>
+         </ComboBox>
+         <WrapPanel><CheckBox x:Name="Dictate" ToolTip="{DynamicResource loc213}" Content="{DynamicResource loc42}" Click="DictateClick" Margin="0,0,10,0"/>
+         <CheckBox x:Name="ShareVoice" ToolTip="{DynamicResource loc219}" Content="{DynamicResource loc37}" Click="VoiceShareClick" IsEnabled="False"/></WrapPanel>
+         <TextBlock Style="{StaticResource Minor}" Text="{DynamicResource loc38}" Margin="0,6,0,0"/>
+        </StackPanel>
+       </Expander>
+      </StackPanel>
+     </Border>
+     <Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="18,14">
+      <StackPanel>
+       <DockPanel><Button DockPanel.Dock="Right" Click="Guide" ToolTip="{DynamicResource loc222}" Content="{DynamicResource loc45}" Padding="9,4" FontSize="12"/><TextBlock Text="{DynamicResource loc46}" FontSize="17" FontWeight="SemiBold"/></DockPanel>
+       <TextBlock x:Name="Detail" Style="{StaticResource Minor}" Margin="0,8" Text="{DynamicResource loc47}"/>
+       <TextBlock x:Name="SetupNotice" Text="{DynamicResource loc198}" Visibility="Collapsed" FontSize="13" Foreground="{DynamicResource SeaInk}" Margin="0,0,0,9"/>
+       <Grid>
+        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition/></Grid.ColumnDefinitions>
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+        <Button x:Name="Setup" Click="RoomClick" Content="{DynamicResource loc193}"/>
+        <Button x:Name="Link" Click="LinkClick" Content="{DynamicResource loc48}"/>
+        <StackPanel Grid.Row="1" Grid.ColumnSpan="2" Margin="0,0,0,12">
+       <CheckBox x:Name="AutoJoin" Content="{DynamicResource loc195}" Click="AutoClick" Margin="0,12,0,0" ToolTip="{DynamicResource loc202}"/>
+       <CheckBox x:Name="Greetings" Content="{DynamicResource loc50}" Click="ToggleGreetings" Margin="0,8,0,0" ToolTip="{DynamicResource loc151}"/>
+       <CheckBox x:Name="RememberSong" Content="{DynamicResource loc196}" Click="MemoryClick" Margin="0,8,0,0" ToolTip="{DynamicResource loc203}"/>
+        </StackPanel>
+        <Button x:Name="Folder" ToolTip="{DynamicResource loc220}" Grid.Row="2" Grid.Column="1" FontSize="13" Content="{DynamicResource loc52}" Padding="4,8" Click="OpenFolder" IsEnabled="False" Margin="4,0,0,0"/>
+       </Grid>
+      </StackPanel>
+     </Border>
+<Border Style="{StaticResource Card}" Margin="0,14,0,0" Padding="16,12">
+ <StackPanel>
+ <CheckBox x:Name="EditProfile" Margin="0,0,0,6" Content="{DynamicResource loc30}" IsChecked="True" Click="ProfileToggle" ToolTip="{DynamicResource loc146}"/>
+ <CheckBox x:Name="KeepHistory" ToolTip="{DynamicResource loc221}" IsChecked="True" Content="{DynamicResource loc58}" Click="HistoryClick"/>
+ <Button Content="{DynamicResource loc59}" Padding="9,6" Margin="0,7,0,0" Click="ClearHistoryClick" ToolTip="{DynamicResource loc223}"/>
+ </StackPanel>
+</Border>
+</StackPanel></ScrollViewer>
+</Grid>
+   <TextBlock x:Name="Status" Grid.Row="2" Text="{DynamicResource loc60}" TextWrapping="NoWrap" TextTrimming="CharacterEllipsis" ToolTip="{Binding Text,RelativeSource={RelativeSource Self}}" Margin="2,10,0,0" Style="{StaticResource Minor}"/>
+  </Grid>
+</Window>

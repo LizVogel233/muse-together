@@ -1,0 +1,15 @@
+bin/
+obj/
+dist/
+local/
+*.user
+.wrangler/
+.dev.vars
+test-result.txt
+seek-result.txt
+preview.png
+.vs/
+.env*
+*.zip
+*.bin
+*.pdb
