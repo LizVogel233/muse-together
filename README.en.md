@@ -1,47 +1,32 @@
-# Muse Together
+# Muse Together · Listen Together
 
-A Windows listening room for you and your existing Meta Muse chat. Two headphone-wearing cats, a spinning record, and a conversation that follows the song. This independent community project has no affiliation with Meta.
+[简体中文](README.md) · **[Download for Windows x64](https://github.com/LizVogel233/muse-together/releases/latest)** · [User guide](docs/guide.en.md) · [MIT license](LICENSE)
 
-**[Download for Windows x64](https://github.com/LizVogel233/muse-together/releases/latest)** · [中文](README.md) · [MIT license](LICENSE)
+**Chat with Meta Muse while you listen to music or follow the dialogue in a video.** Podcasts, live streams and game sounds work too. Whether you use a player or a browser, you can keep talking with the same Muse.
 
-![Listening room with sample music and messages](docs/listening.png)
+Muse Together analyzes your default Windows audio output locally. Muse follows along through the playback details, spectrograms and transcript excerpts you choose to share. The app shares no raw audio or video frames.
 
-## Upgrading
+![Two cats wearing headphones sit on either side of a record beside a sample conversation](docs/listening.en.png)
 
-Extract the full new package, select **Copy setup again** and send the instructions once in your existing Muse chat. Setup requests one ongoing Goal linked to one Schedule that checks every 2 minutes. Check which task was updated, whether it is enabled and when it will run next. Replacing the app alone leaves the existing schedule unchanged.
+## What can you do together?
 
-A finished check, a quiet session or an offline PC leaves the Goal open. If linking or this interval is unsupported, check the actual schedule in Muse. The same flow is available in Chinese, English, Japanese, Korean, Spanish, French, Russian and German.
+- **Chat as you listen.** Leave a message or let Muse write first. Turn on **Share a memory from this song** so Muse can pick up where you left off when the same song plays again.
+- **Control playback.** Follow the active player or select one yourself. See cover art, skip tracks, pause and drag the progress bar when the player supports it.
+- **Explore the sound.** See the last 12 seconds on a spectrogram or turn on local transcription with automatic language detection to follow dialogue or vocals. Transcripts can lag or contain errors.
+- **Make the room yours.** Pick a GIF avatar and one of four color themes, drag the divider to resize chat or press `F11` for full screen.
 
-## Get started
+The interface and setup instructions are available in Chinese, English, Japanese, Korean, Spanish, French, Russian and German.
 
-1. On Windows 10 version 2004 or later (x64), extract the entire `win-x64.zip` and open `MuseTogether.exe`. Keep the model and `runtimes` alongside the executable. The unsigned portable build includes .NET 8 and the multilingual Whisper Small model.
-2. Play music in an app that supports Windows media sessions. Cover art, controls and seeking depend on the player. Explore the four themes, GIF avatars and local spectrum without connecting Muse.
-3. For chat, use a desktop Muse with local file access and scheduled tasks. Review sharing options before confirming first-time setup. Paste the copied instructions once into your existing Muse chat. Grant read/write access only to `%USERPROFILE%\MuseTogether\Live`. No public connector, domain or personal server is required.
-4. Check that Muse has enabled a single recurring task for that folder. The task follows the current session automatically. A receipt means the task checked in. A reply is separate.
+## Quick start
 
-## Important notes
+1. **Extract and run.** On Windows 10 version 2004 or later (x64), download and extract the full archive ending in `win-x64.zip` and run `MuseTogether.exe`. The package includes .NET 8 and Whisper Small.
+2. **Play something.** Try Spotify, NetEase Cloud Music, VLC or a video in your browser. Turn on **Analyze audio** to see a local spectrogram even when the player provides no title or progress.
+3. **Connect Muse.** Select **Copy setup for Muse**, review what you’ll share and paste the full instructions into your existing desktop Muse chat. When upgrading, use **Copy setup again**. You don’t need your own server or domain.
 
-**Frequent calls may cause Muse to delay or cancel individual runs.** A `Cancelled` entry alone does not identify the cause or tell you whether the whole schedule is disabled.
+**Requirements for chat.** Desktop Muse needs local file access and scheduled tasks. Setup asks Muse to link an ongoing listening Goal to a Schedule that checks every 2 minutes. Confirm the actual settings in Muse. Replies may take time.
 
-If replies stop, check the original task's run history, `Enabled` switch and folder permissions in Muse. Re-enable the same task if paused. If cancellations recur, try a longer interval. Intervals above seven minutes can trigger reminders even when the task is working. Avoid duplicate schedules and repeated manual runs. The seven-minute receipt window controls reminders only. Muse Together cannot restart Muse tasks.
+**Before sharing.** Selecting a player affects playback details and controls only. Analysis and transcription still use the default audio mix, which can include calls and notifications. The app never opens your microphone or saves raw audio. Muse may process shared text and images in the cloud.
 
-## Privacy and audio
+[More screenshots and settings](docs/guide.en.md) · [Missing replies?](docs/guide.en.md#recovery) · [Build from source](docs/guide.en.md#build) · [Third-party notices](THIRD-PARTY-NOTICES.md)
 
-- First-time setup enables sharing, audio analysis, spectrum sharing, proactive messages and automatic sharing on launch. Transcription is optional. Review your settings before restarting. To stop the schedule permanently, disable it in Muse.
-- Analysis and transcription use the default system output mix, which can include calls and other apps. The app does not open your microphone or save raw audio. Local transcription can lag or make mistakes. CPU transcription requires AVX2. An enhanced model is an optional download.
-- Shared files can include track details, messages, cover art, spectrum and transcript excerpts. Other apps with folder access can read them. Muse may process them in the cloud. Stopping sharing removes the live snapshot and images on normal shutdown. It cannot recall data already read.
-- The interface supports English, Chinese, Japanese, Korean, Spanish, French, Russian and German.
-
-## Build and test
-
-Use the .NET 8 SDK on Windows.
-
-```powershell
-dotnet publish -c Release -r win-x64 --self-contained true -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:DebugType=None -o dist/listen
-& .\dist\listen\MuseTogether.exe --test --probe | Out-String
-Get-Content test-result.txt
-```
-
-For offline transcription, place [ggml-small-q5_1.bin](https://huggingface.co/ggerganov/whisper.cpp/blob/c521a4b02f422512d734391fdf08bb08c0862f68/ggml-small-q5_1.bin) next to the executable. The app checks its SHA-256. Standard tests use simulated sessions and isolated files. Optional speech tests need separate local fixtures.
-
-Original code is licensed under [MIT](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.md) for dependencies, models and runtimes.
+This independent community project is not affiliated with Meta.
